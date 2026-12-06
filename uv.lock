@@ -172,7 +172,7 @@ wheels = [
 
 [[package]]
 name = "aioswitcher"
-version = "6.8.0"
+version = "6.8.1.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
