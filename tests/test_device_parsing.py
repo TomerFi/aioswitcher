@@ -48,7 +48,7 @@ def mock_device():
 @patch("logging.Logger.debug")
 @patch.object(DatagramParser, "is_switcher_originator", lambda s: False)
 def test_an_unknown_datagram_not_produces_device(mock_debug, mock_callback):
-    assert_that(_parse_device_from_datagram(mock_callback, "a moot datagram", "192.168.1.33")).is_none()
+    assert_that(_parse_device_from_datagram(mock_callback, b"a moot datagram", "192.168.1.33")).is_none()
     mock_debug.assert_called_once_with("received datagram from an unknown source")
     mock_callback.assert_not_called()
 
@@ -210,9 +210,26 @@ def test_a_switcher_datagram_is_logged_raw_at_debug_level(
         .encode()
     )
     _parse_device_from_datagram(mock_callback, sut_datagram, "192.168.1.33")
+    raw_hex = sut_datagram.hex()
     mock_debug.assert_any_call(
-        "received datagram from %s: %s", "192.168.1.33", sut_datagram.hex()
+        "received datagram from %s: %s",
+        "192.168.1.33",
+        raw_hex[:80] + "xx" + raw_hex[82:],
     )
+
+
+@patch("logging.Logger.debug")
+def test_a_switcher_datagram_of_unknown_length_is_logged_raw(mock_debug, mock_callback):
+    sut_datagram = b"\xfe\xf0" + b"\x00" * 98
+    _parse_device_from_datagram(mock_callback, sut_datagram, "192.168.1.33")
+    raw_hex = sut_datagram.hex()
+    mock_debug.assert_any_call(
+        "received datagram from %s: %s",
+        "192.168.1.33",
+        raw_hex[:80] + "xx" + raw_hex[82:],
+    )
+    mock_debug.assert_any_call("received datagram from an unknown source")
+    mock_callback.assert_not_called()
 
 
 @patch.object(SwitcherThermostat, "__new__")

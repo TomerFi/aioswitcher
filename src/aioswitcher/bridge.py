@@ -76,6 +76,31 @@ SWITCHER_UDP_BROADCAST_PORTS = [
     SWITCHER_UDP_PORT_TYPE2_NEW_VERSION,
 ]
 
+# Every Switcher broadcast message starts with these two bytes
+_SWITCHER_DATAGRAM_PREFIX = b"\xfe\xf0"
+# The device key is 1 byte at hex offset 80:82 of the broadcast message
+_DEVICE_KEY_HEX_SLICE = slice(80, 82)
+
+
+def _redacted_hex(datagram: bytes) -> str:
+    """Return the datagram as hex with the device key replaced by "xx".
+
+    Args:
+        datagram: the bytes message to convert.
+
+    Returns:
+        The hex representation of the datagram, safe for logging.
+
+    """
+    hex_datagram = datagram.hex()
+    if len(hex_datagram) < _DEVICE_KEY_HEX_SLICE.stop:
+        return hex_datagram
+    return (
+        hex_datagram[: _DEVICE_KEY_HEX_SLICE.start]
+        + "xx"
+        + hex_datagram[_DEVICE_KEY_HEX_SLICE.stop :]
+    )
+
 
 def _parse_device_from_datagram(
     device_callback: Callable[[SwitcherBase], Any],
@@ -92,11 +117,14 @@ def _parse_device_from_datagram(
         ip_address: the IP address the datagram was sent from.
 
     """
+    if datagram.startswith(_SWITCHER_DATAGRAM_PREFIX):
+        logger.debug(
+            "received datagram from %s: %s", ip_address, _redacted_hex(datagram)
+        )
     parser = DatagramParser(datagram)
     if not parser.is_switcher_originator():
         logger.debug("received datagram from an unknown source")
     else:
-        logger.debug("received datagram from %s: %s", ip_address, datagram.hex())
         device_type: DeviceType = parser.get_device_type()
         if device_type == DeviceType.BREEZE:
             device_state = parser.get_thermostat_state()
@@ -502,7 +530,7 @@ class UdpClientProtocol(DatagramProtocol):
                 "failed to parse datagram from %s: %s (data=%s)",
                 addr,
                 error,
-                data.hex(),
+                _redacted_hex(data),
             )
 
     def error_received(self, exc: Optional[Exception]) -> None:

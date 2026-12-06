@@ -103,6 +103,16 @@ async def test_malformed_datagram_is_skipped_and_logged(mock_debug):
     assert_that(logged_args).contains(data.hex())
 
 
+@patch("aioswitcher.bridge.logger.debug")
+async def test_malformed_datagram_log_redacts_the_device_key(mock_debug):
+    data = b"\xfe\xf0" + b"\x00" * 38 + b"\xab" + b"\x00" * 10
+    protocol = UdpClientProtocol(Mock(side_effect=KeyError("ffff")))
+    protocol.datagram_received(data, ("127.0.0.1", 20002))
+    raw_hex = data.hex()
+    assert_that(mock_debug.call_args.args).contains(raw_hex[:80] + "xx" + raw_hex[82:])
+    assert_that(mock_debug.call_args.args).does_not_contain(raw_hex)
+
+
 async def test_bridge_listener_socket_has_reuseaddr(unused_udp_broadcast_port, mock_callback):
     port = unused_udp_broadcast_port
     async with SwitcherBridge(mock_callback) as bridge:
