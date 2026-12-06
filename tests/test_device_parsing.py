@@ -58,7 +58,7 @@ def test_an_unknown_datagram_not_produces_device(mock_debug, mock_callback):
 @patch.object(DatagramParser, "get_device_state", lambda s: DeviceState.OFF)
 def test_an_unknown_device_type_produces_a_warning(mock_callback):
     with warns(UserWarning, match="discovered an unknown switcher device"):
-        _parse_device_from_datagram(mock_callback, "a moot datagram", "192.168.1.33")
+        _parse_device_from_datagram(mock_callback, b"a moot datagram", "192.168.1.33")
         mock_callback.assert_not_called()
 
 
@@ -190,6 +190,29 @@ def test_water_heater_datagram_with_explicit_ip_address(
     )
     _parse_device_from_datagram(mock_callback, unhexlify(sut_datagram), "192.168.0.200")
     assert_that(mock_device_cls.call_args.args[5]).is_equal_to("192.168.0.200")
+
+
+@patch("logging.Logger.debug")
+@patch.object(SwitcherWaterHeater, "__new__")
+@patch.object(DatagramParser, "is_switcher_originator", lambda s: True)
+def test_a_switcher_datagram_is_logged_raw_at_debug_level(
+    mock_device_cls, mock_debug, mock_device, resource_path_root, mock_callback
+):
+    mock_device_cls.return_value = mock_device
+    sut_datagram = unhexlify(
+        (
+            resource_path_root
+            / "test_device_parsing"
+            / "test_a_water_heater_datagram_produces_device.txt"
+        )
+        .read_text()
+        .replace("\n", "")
+        .encode()
+    )
+    _parse_device_from_datagram(mock_callback, sut_datagram, "192.168.1.33")
+    mock_debug.assert_any_call(
+        "received datagram from %s: %s", "192.168.1.33", sut_datagram.hex()
+    )
 
 
 @patch.object(SwitcherThermostat, "__new__")

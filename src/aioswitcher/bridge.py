@@ -96,6 +96,7 @@ def _parse_device_from_datagram(
     if not parser.is_switcher_originator():
         logger.debug("received datagram from an unknown source")
     else:
+        logger.debug("received datagram from %s: %s", ip_address, datagram.hex())
         device_type: DeviceType = parser.get_device_type()
         if device_type == DeviceType.BREEZE:
             device_state = parser.get_thermostat_state()
