@@ -22,10 +22,13 @@ from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from pprint import PrettyPrinter
 
 from aioswitcher.bridge import (
+    SWITCHER_UDP_MULTICAST_GROUP,
+    SWITCHER_UDP_MULTICAST_PORTS,
     SWITCHER_UDP_PORT_TYPE1,
     SWITCHER_UDP_PORT_TYPE1_NEW_VERSION,
     SWITCHER_UDP_PORT_TYPE2,
     SWITCHER_UDP_PORT_TYPE2_NEW_VERSION,
+    _join_multicast_group,
 )
 
 printer = PrettyPrinter(indent=4)
@@ -73,6 +76,14 @@ def listen_udp(specific_ip: str, port: int) -> None:
     """Listen to UDP and try to extract the device_key."""
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind(("", port))
+    if port in SWITCHER_UDP_MULTICAST_PORTS:
+        try:
+            _join_multicast_group(sock, SWITCHER_UDP_MULTICAST_GROUP)
+        except OSError as error:
+            print(
+                f"failed to join multicast group {SWITCHER_UDP_MULTICAST_GROUP}"
+                f" on port {port}: {error}"
+            )
 
     start_time = time.time()
     while True:
