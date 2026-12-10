@@ -22,3 +22,7 @@ asyncio.run(print_devices(60))
 > [!NOTE]
 >
 > Switcher devices broadcast a state message approximately every 4 seconds.
+
+> [!WARNING]
+>
+> The bridge joins the multicast group on the interface the OS routes `239.145.145.145` through. On hosts with multiple NICs or VLANs, that can be the wrong interface, and then nothing is received and no warning is logged. If there is no route at all, the join fails with only a warning.

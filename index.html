@@ -936,6 +936,13 @@
 <p class="admonition-title">Note</p>
 <p>Switcher devices broadcast a state message approximately every 4 seconds.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The bridge joins the multicast group on the interface the OS routes
+<code>239.145.145.145</code> through. On hosts with multiple NICs or VLANs, that can be
+the wrong interface, and then nothing is received and no warning is logged.
+If there is no route at all, the join fails with only a warning.</p>
+</div>
 <h2 id="api">API<a class="headerlink" href="#api" title="Permanent link">⚓︎</a></h2>
 <p>The following excerpts are examples of using the API to control the various devices.</p>
 <h2 id="power-plug-excerpt">Power plug excerpt<a class="headerlink" href="#power-plug-excerpt" title="Permanent link">⚓︎</a></h2>
