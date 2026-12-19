@@ -795,7 +795,7 @@ class DatagramParser:
 
     def get_heater_power_consumption(self) -> int:
         """Extract the heater power consumption from the broadcast message."""
-        hex_power_consumption = hexlify(self.message)[274:282]
+        hex_power_consumption = hexlify(self.message)[286:294]
         return int(hex_power_consumption[2:4] + hex_power_consumption[0:2], 16)
 
     def get_heater_remaining(self) -> str:
