@@ -220,6 +220,15 @@ asyncio.run(
         "zvVvd7JxtN7CgvkD1Psujw==",
     )
 )
+asyncio.run(
+    control_light(
+        DeviceType.LIGHT_SL04,
+        "111.222.11.22",
+        "ab1c2d",
+        "00",
+        "zvVvd7JxtN7CgvkD1Psujw==",
+    )
+)
 ```
 
 ## Heater excerpt

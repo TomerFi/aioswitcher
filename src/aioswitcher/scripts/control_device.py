@@ -53,6 +53,7 @@ DEVICES = {
     "light02": DeviceType.LIGHT_SL02,
     "light02mini": DeviceType.LIGHT_SL02_MINI,
     "light03": DeviceType.LIGHT_SL03,
+    "light04": DeviceType.LIGHT_SL04,
     "heater": DeviceType.HEATER,
 }
 
@@ -503,6 +504,10 @@ switcher-control-device get_light_state -c "light02mini" -k "zvVvd7JxtN7CgvkD1Ps
 switcher-control-device get_light_state -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
 switcher-control-device get_light_state -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
 switcher-control-device get_light_state -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
+switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
+switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3\n
 """  # noqa E501
 get_light_state_parser = subparsers.add_parser(
     "get_light_state",
@@ -535,6 +540,10 @@ switcher-control-device turn_off_light -c "light02mini" -k "zvVvd7JxtN7CgvkD1Psu
 switcher-control-device turn_off_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
 switcher-control-device turn_off_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
 switcher-control-device turn_off_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
+switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
+switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3\n
 """  # noqa E501
 turn_off_light_parser = subparsers.add_parser(
     "turn_off_light",
@@ -567,6 +576,10 @@ switcher-control-device turn_on_light -c "light02mini" -k "zvVvd7JxtN7CgvkD1Psuj
 switcher-control-device turn_on_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
 switcher-control-device turn_on_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
 switcher-control-device turn_on_light -c "light03" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 0\n
+switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 1\n
+switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 2\n
+switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3\n
 """  # noqa E501
 turn_on_light_parser = subparsers.add_parser(
     "turn_on_light",

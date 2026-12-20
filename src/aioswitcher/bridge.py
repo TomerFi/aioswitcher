@@ -432,6 +432,39 @@ def _parse_device_from_datagram(
                 )
             )
 
+        elif (
+            device_type
+            and device_type.category == DeviceCategory.LIGHT
+            and device_type == DeviceType.LIGHT_SL04
+        ):
+            logger.debug("discovered a Light SL04 switcher device")
+            device_callback(
+                SwitcherLight(
+                    device_type,
+                    DeviceState.ON,
+                    parser.get_device_id(),
+                    parser.get_device_key(),
+                    ip_address,
+                    parser.get_mac_type2(),
+                    parser.get_name(),
+                    device_type.token_needed,
+                    [
+                        parser.get_light_state(
+                            get_light_discovery_packet_index(device_type, 0)
+                        ),
+                        parser.get_light_state(
+                            get_light_discovery_packet_index(device_type, 1)
+                        ),
+                        parser.get_light_state(
+                            get_light_discovery_packet_index(device_type, 2)
+                        ),
+                        parser.get_light_state(
+                            get_light_discovery_packet_index(device_type, 3)
+                        ),
+                    ],
+                )
+            )
+
         elif device_type and device_type.category == DeviceCategory.HEATER:
             logger.debug("discovered a heater switcher device")
             device_callback(

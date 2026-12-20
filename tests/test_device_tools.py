@@ -280,6 +280,10 @@ def test_get_shutter_discovery_packet_index_with_different_device_should_raise_e
     (DeviceType.LIGHT_SL03, 0, 0),
     (DeviceType.LIGHT_SL03, 1, 1),
     (DeviceType.LIGHT_SL03, 2, 2),
+    (DeviceType.LIGHT_SL04, 0, 0),
+    (DeviceType.LIGHT_SL04, 1, 1),
+    (DeviceType.LIGHT_SL04, 2, 2),
+    (DeviceType.LIGHT_SL04, 3, 3),
     ])
 def test_get_light_discovery_packet_index_should_return_expected_index(device_type, circuit_number, index):
     assert_that(tools.get_light_discovery_packet_index(device_type, circuit_number)).is_equal_to(index)
@@ -293,6 +297,7 @@ def test_get_light_discovery_packet_index_should_return_expected_index(device_ty
     (DeviceType.LIGHT_SL02, 2, ValueError, "Invalid circuit number"),
     (DeviceType.LIGHT_SL02_MINI, 2, ValueError, "Invalid circuit number"),
     (DeviceType.LIGHT_SL03, 3, ValueError, "Invalid circuit number"),
+    (DeviceType.LIGHT_SL04, 4, ValueError, "Invalid circuit number"),
     ])
 def test_get_light_discovery_packet_index_with_invalid_circuit_number_should_raise_error(device_type, circuit_number, error, error_msg):
     assert_that(tools.get_light_discovery_packet_index).raises(error).when_called_with(
@@ -358,6 +363,10 @@ def test_get_shutter_api_packet_index_with_different_device_should_raise_error(d
     (DeviceType.LIGHT_SL03, 0, 1),
     (DeviceType.LIGHT_SL03, 1, 2),
     (DeviceType.LIGHT_SL03, 2, 3),
+    (DeviceType.LIGHT_SL04, 0, 1),
+    (DeviceType.LIGHT_SL04, 1, 2),
+    (DeviceType.LIGHT_SL04, 2, 3),
+    (DeviceType.LIGHT_SL04, 3, 4),
     ])
 def test_get_light_api_packet_index_should_return_expected_index(device_type, circuit_number, index):
     assert_that(tools.get_light_api_packet_index(device_type, circuit_number)).is_equal_to(index)
@@ -371,6 +380,7 @@ def test_get_light_api_packet_index_should_return_expected_index(device_type, ci
     (DeviceType.LIGHT_SL02, 2, ValueError, "Invalid circuit number"),
     (DeviceType.LIGHT_SL02_MINI, 2, ValueError, "Invalid circuit number"),
     (DeviceType.LIGHT_SL03, 3, ValueError, "Invalid circuit number"),
+    (DeviceType.LIGHT_SL04, 4, ValueError, "Invalid circuit number"),
     ])
 def test_get_light_api_packet_index_with_invalid_circuit_number_should_raise_error(device_type, circuit_number, error, error_msg):
     assert_that(tools.get_light_api_packet_index).raises(error).when_called_with(

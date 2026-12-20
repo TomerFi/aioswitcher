@@ -97,6 +97,13 @@ class DeviceType(Enum):
         DeviceCategory.LIGHT,
         True,
     )
+    LIGHT_SL04 = (
+        "Switcher Light SL04",
+        "0f09",
+        2,
+        DeviceCategory.LIGHT,
+        True,
+    )
     HEATER = "Switcher Heater", "031f", 2, DeviceCategory.HEATER, True
 
     def __new__(
