@@ -638,7 +638,9 @@ class DatagramParser:
             or len(self.message)
             == 207  # Switcher Light SL01, Switcher Light SL01 Mini,
             # Switcher Light SL02, Switcher Light SL02 Mini and Switcher Light SL03
+            # and Switcher Light SL04
             or len(self.message) == 171  # Switcher Heater
+            or len(self.message) == 207  # Switcher Light SL01, Switcher Light SL01 Mini,
         )
 
     def get_mac_type1(self) -> str:
