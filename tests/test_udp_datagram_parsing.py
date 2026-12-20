@@ -57,8 +57,16 @@ def test_datagram_state_off(resource_path, type_suffix, expected_type):
         assert_that(sut_parser.get_auto_shutdown()).is_equal_to("03:00:00")
 
 
-def test_datagram_state_off_heater(resource_path):
-    sut_datagram = Path(f"{resource_path}.txt").read_text().replace("\n", "").encode()
+@mark.parametrize(
+    "suffix, expected_auto_shutdown",
+    [("", "03:00:00"), ("_power_at_byte_143", "00:10:00")],
+    ids=["original", "power_at_byte_143"],
+)
+def test_datagram_state_off_heater(
+    resource_path: Path, suffix: str, expected_auto_shutdown: str
+) -> None:
+    """Check the off state for each Heater fixture."""
+    sut_datagram = Path(f"{resource_path}{suffix}.txt").read_text().strip()
 
     sut_parser = DatagramParser(unhexlify(sut_datagram))
 
@@ -70,7 +78,7 @@ def test_datagram_state_off_heater(resource_path):
     assert_that(sut_parser.get_device_type()).is_equal_to(DeviceType.HEATER)
     assert_that(sut_parser.get_heater_power_consumption()).is_equal_to(0)
     assert_that(sut_parser.get_heater_remaining()).is_equal_to("00:00:00")
-    assert_that(sut_parser.get_auto_shutdown()).is_equal_to("03:00:00")
+    assert_that(sut_parser.get_auto_shutdown()).is_equal_to(expected_auto_shutdown)
 
 
 @mark.parametrize(
@@ -106,8 +114,23 @@ def test_datagram_state_on(resource_path, type_suffix, expected_type):
         assert_that(sut_parser.get_auto_shutdown()).is_equal_to("03:00:00")
 
 
-def test_datagram_state_on_heater(resource_path):
-    sut_datagram = Path(f"{resource_path}.txt").read_text().replace("\n", "").encode()
+@mark.parametrize(
+    "suffix, expected_power, expected_remaining, expected_auto_shutdown",
+    [
+        ("", 2600, "01:30:00", "03:00:00"),
+        ("_power_at_byte_143", 507, "00:09:54", "00:10:00"),
+    ],
+    ids=["original", "power_at_byte_143"],
+)
+def test_datagram_state_on_heater(
+    resource_path: Path,
+    suffix: str,
+    expected_power: int,
+    expected_remaining: str,
+    expected_auto_shutdown: str,
+) -> None:
+    """Check the reported power and timers for each Heater fixture."""
+    sut_datagram = Path(f"{resource_path}{suffix}.txt").read_text().strip()
 
     sut_parser = DatagramParser(unhexlify(sut_datagram))
 
@@ -117,9 +140,9 @@ def test_datagram_state_on_heater(resource_path):
     assert_that(sut_parser.get_device_id()).is_equal_to("aaaaaa")
     assert_that(sut_parser.get_heater_state()).is_equal_to(DeviceState.ON)
     assert_that(sut_parser.get_device_type()).is_equal_to(DeviceType.HEATER)
-    assert_that(sut_parser.get_heater_power_consumption()).is_equal_to(2600)
-    assert_that(sut_parser.get_heater_remaining()).is_equal_to("01:30:00")
-    assert_that(sut_parser.get_auto_shutdown()).is_equal_to("03:00:00")
+    assert_that(sut_parser.get_heater_power_consumption()).is_equal_to(expected_power)
+    assert_that(sut_parser.get_heater_remaining()).is_equal_to(expected_remaining)
+    assert_that(sut_parser.get_auto_shutdown()).is_equal_to(expected_auto_shutdown)
 
 
 @mark.parametrize("type_suffix", ["too_short", "wrong_start"])

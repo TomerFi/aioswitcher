@@ -795,8 +795,9 @@ class DatagramParser:
 
     def get_heater_power_consumption(self) -> int:
         """Extract the heater power consumption from the broadcast message."""
-        hex_power_consumption = hexlify(self.message)[286:294]
-        return int(hex_power_consumption[2:4] + hex_power_consumption[0:2], 16)
+        # The original 0x03 Heater fixtures encode power at byte 137.
+        power_offset = 137 if self.message[134] == 0x03 else 143
+        return int.from_bytes(self.message[power_offset : power_offset + 2], "little")
 
     def get_heater_remaining(self) -> str:
         """Extract the heater time remains for the current execution."""
