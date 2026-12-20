@@ -12,7 +12,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
     hooks:
       - id: ruff-check
         files: "(src|docs)/"
@@ -21,7 +21,7 @@ repos:
         args: ["--check"]
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: 22c2950f1fa39cfbf1d44b790dbf624c9ca032c8  # frozen: v1.3.0
+    rev: ea59141dc67af79cd17c920e5f145b706af5442e  # frozen: v1.4.0
     hooks:
       - id: ty
 
@@ -32,6 +32,6 @@ repos:
         args: ["--strict"]
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: a4082238db3c89d91d857df2399780762c2cdf73  # frozen: 0.13.13
+    rev: 957252f8d4f3529b2da42b731bf63e8e7ade951c  # frozen: 0.13.17
     hooks:
       - id: uv-lock
