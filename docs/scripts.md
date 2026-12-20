@@ -1,16 +1,23 @@
 Use the following helper CLI commands to work with Switcher devices.
-Installation
+
+## Installation
+
 The commands are installed together with aioswitcher, so they always match the installed library version:
 ```shell
 pip install aioswitcher
 ```
-Command	Description
-`switcher-control-device`	Control devices
-`switcher-discover-devices`	Discover devices and their states
-`switcher-get-device-login-key`	Fetch the login key from devices
-`switcher-validate-token`	Validate your device token
-Control device
+
+| Command | Description |
+| ------- | ----------- |
+| `switcher-control-device` | Control devices |
+| `switcher-discover-devices` | Discover devices and their states |
+| `switcher-get-device-login-key` | Fetch the login key from devices |
+| `switcher-validate-token` | Validate your device token |
+
+## Control device
+
 Use to control devices.
+
 ```shell title="switcher-control-device"
 $ switcher-control-device --help
 
@@ -51,7 +58,9 @@ subcommands:
     turn_on_light       turn on light
     get_heater_state    get the current state of a heater device
 ```
-Create schedule
+
+### Create schedule
+
 ```shell title="switcher-control-device create_schedule"
 $ switcher-control-device create_schedule --help
 
@@ -87,7 +96,9 @@ switcher-control-device create_schedule -c "touch" -d ab1c2d -i "111.222.11.22" 
 
 switcher-control-device create_schedule -c "touch" -d ab1c2d -i "111.222.11.22" -n "17:30" -f "18:30" -w Sunday Monday Friday
 ```
-Control thermostat
+
+### Control thermostat
+
 ```shell title="switcher-control-device control_thermostat"
 $ switcher-control-device control_thermostat --help
 
@@ -136,7 +147,9 @@ switcher-control-device control_thermostat -c "breeze" -d 3a20b7 -i "192.168.50.
 
 switcher-control-device control_thermostat -c "breeze" -d 3a20b7 -i "192.168.50.77" -r ELEC7001 -s off
 ```
-Delete schedule
+
+### Delete schedule
+
 ```shell title="switcher-control-device delete_schedule"
 $ switcher-control-device delete_schedule --help
 
@@ -164,7 +177,9 @@ example usage:
 
 switcher-control-device delete_schedule -c "touch" -d ab1c2d -i "111.222.11.22" -s 3
 ```
-Get light state
+
+### Get light state
+
 ```shell title="switcher-control-device get_light_state"
 $ switcher-control-device get_light_state --help
 
@@ -222,7 +237,9 @@ switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw=
 
 switcher-control-device get_light_state -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3
 ```
-Get schedules
+
+### Get schedules
+
 ```shell title="switcher-control-device get_schedules"
 $ switcher-control-device get_schedules --help
 
@@ -248,7 +265,9 @@ example usage:
 
 switcher-control-device get_schedules -c "touch" -d ab1c2d -i "111.222.11.22"
 ```
-Get shutter state
+
+### Get shutter state
+
 ```shell title="switcher-control-device get_shutter_state"
 $ switcher-control-device get_shutter_state --help
 
@@ -284,7 +303,9 @@ switcher-control-device get_shutter_state -c "runners12" -k "zvVvd7JxtN7CgvkD1Ps
 
 switcher-control-device get_shutter_state -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==" -d f2239a -i "192.168.50.98" -x 1
 ```
-Get state
+
+### Get state
+
 ```shell title="switcher-control-device get_state"
 $ switcher-control-device get_state --help
 
@@ -310,7 +331,9 @@ example usage:
 
 switcher-control-device get_state -c "touch" -d ab1c2d -i "111.222.11.22"
 ```
-Get thermostat state
+
+### Get thermostat state
+
 ```shell title="switcher-control-device get_thermostat_state"
 $ switcher-control-device get_thermostat_state --help
 
@@ -336,7 +359,9 @@ example usage:
 
 switcher-control-device get_thermostat_state -c "breeze" -d 3a20b7 -i "192.168.50.77"
 ```
-Set auto shutdown
+
+### Set auto shutdown
+
 ```shell title="switcher-control-device set_auto_shutdown"
 $ switcher-control-device set_auto_shutdown --help
 
@@ -367,7 +392,9 @@ example usage:
 
 switcher-control-device set_auto_shutdown -c "touch" -d ab1c2d -i "111.222.11.22" -r 2 -m 30
 ```
-Set name
+
+### Set name
+
 ```shell title="switcher-control-device set_name"
 $ switcher-control-device set_name --help
 
@@ -394,7 +421,9 @@ example usage:
 
 switcher-control-device set_name -c "touch" -d ab1c2d -i "111.222.11.22" -n "My Boiler"
 ```
-Set shutter position
+
+### Set shutter position
+
 ```shell title="switcher-control-device set_shutter_position"
 $ switcher-control-device set_shutter_position --help
 
@@ -433,7 +462,9 @@ switcher-control-device set_shutter_position -c "runners12" -k "zvVvd7JxtN7CgvkD
 
 switcher-control-device set_shutter_position -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==" -d f2239a -i "192.168.50.98" -p 50 -x 1
 ```
-Stop shutter
+
+### Stop shutter
+
 ```shell title="switcher-control-device stop_shutter"
 $ switcher-control-device stop_shutter --help
 
@@ -469,7 +500,9 @@ switcher-control-device stop_shutter -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==
 
 switcher-control-device stop_shutter -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==" -d f2239a -i "192.168.50.98" -x 1
 ```
-Turn off
+
+### Turn off
+
 ```shell title="switcher-control-device turn_off"
 $ switcher-control-device turn_off --help
 
@@ -497,7 +530,9 @@ switcher-control-device turn_off -c "touch" -d ab1c2d -i "111.222.11.22"
 
 switcher-control-device turn_off -c "touch" -d ab1c2d -l 18 -i "111.222.11.22"
 ```
-Turn on
+
+### Turn on
+
 ```shell title="switcher-control-device turn_on"
 $ switcher-control-device turn_on --help
 
@@ -529,7 +564,9 @@ switcher-control-device turn_on -c "touch" -d ab1c2d -l 18 -i "111.222.11.22"
 
 switcher-control-device turn_on -c "touch" -d ab1c2d -i "111.222.11.22" -t 15
 ```
-Turn off light
+
+### Turn off light
+
 ```shell title="switcher-control-device turn_off_light"
 $ switcher-control-device turn_off_light --help
 
@@ -587,7 +624,9 @@ switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==
 
 switcher-control-device turn_off_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3
 ```
-Turn on light
+
+### Turn on light
+
 ```shell title="switcher-control-device turn_on_light"
 $ switcher-control-device turn_on_light --help
 
@@ -645,7 +684,9 @@ switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw=="
 
 switcher-control-device turn_on_light -c "light04" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22" -x 3
 ```
-Turn off shutter child lock
+
+### Turn off shutter child lock
+
 ```shell title="switcher-control-device turn_off_shutter_child_lock"
 $ switcher-control-device turn_off_shutter_child_lock --help
 
@@ -682,7 +723,9 @@ switcher-control-device turn_off_shutter_child_lock -c "runners11" -k "zvVvd7Jxt
 
 switcher-control-device turn_off_shutter_child_lock -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22"
 ```
-Turn on shutter child lock
+
+### Turn on shutter child lock
+
 ```shell title="switcher-control-device turn_on_shutter_child_lock"
 $ switcher-control-device turn_on_shutter_child_lock --help
 
@@ -719,7 +762,9 @@ switcher-control-device turn_on_shutter_child_lock -c "runners11" -k "zvVvd7JxtN
 
 switcher-control-device turn_on_shutter_child_lock -c "runners12" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22"
 ```
-Get heater state
+
+### Get heater state
+
 ```shell title="switcher-control-device get_heater_state"
 $ switcher-control-device get_heater_state --help
 
@@ -745,7 +790,9 @@ example usage:
 
 switcher-control-device get_heater_state -c "heater" -k "zvVvd7JxtN7CgvkD1Psujw==" -d ab1c2d -i "111.222.11.22"
 ```
-Discover devices
+
+## Discover devices
+
 Use to discover devices and their states.
 ```shell title="switcher-discover-devices"
 $ switcher-discover-devices --help
@@ -787,7 +834,9 @@ Example output:
 Print devices for 30 seconds:
     switcher-discover-devices 30
 ```
-Get device login key
+
+## Get device login key
+
 Use to fetch the login key from devices.
 ```shell title="switcher-get-device-login-key"
 $ switcher-get-device-login-key --help
@@ -807,7 +856,9 @@ example usage:
 
 switcher-get-device-login-key -i "111.222.11.22" -p 10002
 ```
-Validate token
+
+## Validate token
+
 Use to validate your device token.
 ```shell title="switcher-validate-token"
 $ switcher-validate-token --help
