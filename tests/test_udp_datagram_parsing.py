@@ -59,8 +59,8 @@ def test_datagram_state_off(resource_path, type_suffix, expected_type):
 
 @mark.parametrize(
     "suffix, expected_auto_shutdown",
-    [("", "03:00:00"), ("_power_at_byte_143", "00:10:00")],
-    ids=["original", "power_at_byte_143"],
+    [("", "03:00:00"), ("_byte_134_is_0x05", "00:10:00")],
+    ids=["original", "byte_134_is_0x05"],
 )
 def test_datagram_state_off_heater(
     resource_path: Path, suffix: str, expected_auto_shutdown: str
@@ -118,9 +118,9 @@ def test_datagram_state_on(resource_path, type_suffix, expected_type):
     "suffix, expected_power, expected_remaining, expected_auto_shutdown",
     [
         ("", 2600, "01:30:00", "03:00:00"),
-        ("_power_at_byte_143", 507, "00:09:54", "00:10:00"),
+        ("_byte_134_is_0x05", 507, "00:09:54", "00:10:00"),
     ],
-    ids=["original", "power_at_byte_143"],
+    ids=["original", "byte_134_is_0x05"],
 )
 def test_datagram_state_on_heater(
     resource_path: Path,
@@ -143,6 +143,17 @@ def test_datagram_state_on_heater(
     assert_that(sut_parser.get_heater_power_consumption()).is_equal_to(expected_power)
     assert_that(sut_parser.get_heater_remaining()).is_equal_to(expected_remaining)
     assert_that(sut_parser.get_auto_shutdown()).is_equal_to(expected_auto_shutdown)
+
+
+def test_heater_power_defaults_to_original_offset(resource_path: Path) -> None:
+    """Check the original power offset for a different value at byte 134."""
+    original_fixture = resource_path.with_name("test_datagram_state_on_heater.txt")
+    sut_datagram = bytearray.fromhex(original_fixture.read_text())
+    sut_datagram[134] = 0x01
+
+    sut_parser = DatagramParser(bytes(sut_datagram))
+
+    assert_that(sut_parser.get_heater_power_consumption()).is_equal_to(2600)
 
 
 @mark.parametrize("type_suffix", ["too_short", "wrong_start"])
