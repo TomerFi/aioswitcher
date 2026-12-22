@@ -24,6 +24,7 @@ from pytest import fixture, warns
 from aioswitcher.bridge import DatagramParser, _parse_device_from_datagram
 from aioswitcher.device import (
     DeviceState,
+    DeviceType,
     SwitcherDualShutterSingleLight,
     SwitcherHeater,
     SwitcherLight,
@@ -170,6 +171,10 @@ def test_a_quad_light_datagram_produces_device(
     sut_datagram = Path(f"{resource_path}.txt").read_text().replace("\n", "").encode()
     _parse_device_from_datagram(mock_callback, unhexlify(sut_datagram), "192.168.1.33")
     mock_callback.assert_called_once_with(mock_device)
+    assert_that(mock_device_cls.call_args.args[1]).is_equal_to(DeviceType.LIGHT_SL04)
+    assert_that(mock_device_cls.call_args.args[9]).is_equal_to(
+        [DeviceState.OFF, DeviceState.ON, DeviceState.OFF, DeviceState.OFF]
+    )
 
 
 @patch.object(SwitcherHeater, "__new__")
