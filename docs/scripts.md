@@ -3,6 +3,7 @@ Use the following helper CLI commands to work with Switcher devices.
 ## Installation
 
 The commands are installed together with aioswitcher, so they always match the installed library version:
+
 ```shell
 pip install aioswitcher
 ```

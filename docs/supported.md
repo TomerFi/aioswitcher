@@ -15,6 +15,7 @@
 | Switcher Light SL02      |   [product][switcher-light-sl02]    |         4.3.x         |         Yes        |
 | Switcher Light SL02 Mini | [product][switcher-light-sl02-mini] |         4.3.x         |         Yes        |
 | Switcher Light SL03      |   [product][switcher-light-sl03]    |         4.4.x         |         Yes        |
+| Switcher Light SL04      |   [product][switcher-light-sl04]    |         6.9.x         |         Yes        |
 | Switcher Heater          |       [product][switcher-heater]    |         6.x.x         |         Yes        |
 
 !!!note
