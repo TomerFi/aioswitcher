@@ -61,8 +61,10 @@ device_type_touch = DeviceType.TOUCH
 device_type_runner = DeviceType.RUNNER
 device_type_token_runner_s11 = DeviceType.RUNNER_S11
 device_type_token_heater = DeviceType.HEATER
+device_type_token_light_sl04 = DeviceType.LIGHT_SL04
 device_index = 0
 device_index2 = 1
+device_index4 = 3
 device_id = "aaaaaa"
 device_key = "18"
 device_ip = "1.2.3.4"
@@ -125,6 +127,15 @@ async def connected_api_token_type2(reader_mock, writer_mock):
 async def connected_api_token_type2_2(reader_mock, writer_mock):
     with patch("aioswitcher.api.open_connection", return_value=(reader_mock, writer_mock)):
         api = SwitcherApi(device_type_token_heater, device_ip, device_id, device_key, token_not_empty)
+        await api.connect()
+        yield api
+        await api.disconnect()
+
+
+@pytest_asyncio.fixture
+async def connected_api_token_light_sl04(reader_mock, writer_mock):
+    with patch("aioswitcher.api.open_connection", return_value=(reader_mock, writer_mock)):
+        api = SwitcherApi(device_type_token_light_sl04, device_ip, device_id, device_key, token_not_empty)
         await api.connect()
         yield api
         await api.disconnect()
@@ -644,6 +655,32 @@ async def test_set_light_function_with_valid_packets_second_light(reader_mock, w
     three_packets = _get_dummy_packets(resource_path_root, "login_response", "login2_response", "set_light_response")
     with patch.object(reader_mock, "read", side_effect=three_packets):
         response = await connected_api_token_type2.set_light(DeviceState.ON, device_index2)
+    assert_that(writer_write.call_count).is_equal_to(3)
+    assert_that(response).is_instance_of(SwitcherBaseResponse)
+    assert_that(response.unparsed_response).is_equal_to(three_packets[-1])
+
+
+async def test_get_light_state_function_with_valid_packets_sl04(
+    reader_mock, writer_write, connected_api_token_light_sl04, resource_path_root
+):
+    three_packets = _get_dummy_packets(
+        resource_path_root, "login_response", "login2_response", "get_light_state_response"
+    )
+    with patch.object(reader_mock, "read", side_effect=three_packets):
+        response = await connected_api_token_light_sl04.get_light_state()
+    assert_that(writer_write.call_count).is_equal_to(3)
+    assert_that(response).is_instance_of(SwitcherLightStateResponse)
+    assert_that(response.unparsed_response).is_equal_to(three_packets[-1])
+
+
+async def test_set_light_function_with_valid_packets_fourth_light_sl04(
+    reader_mock, writer_write, connected_api_token_light_sl04, resource_path_root
+):
+    three_packets = _get_dummy_packets(
+        resource_path_root, "login_response", "login2_response", "set_light_response"
+    )
+    with patch.object(reader_mock, "read", side_effect=three_packets):
+        response = await connected_api_token_light_sl04.set_light(DeviceState.ON, device_index4)
     assert_that(writer_write.call_count).is_equal_to(3)
     assert_that(response).is_instance_of(SwitcherBaseResponse)
     assert_that(response.unparsed_response).is_equal_to(three_packets[-1])
