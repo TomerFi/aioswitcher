@@ -274,6 +274,10 @@ def get_light_discovery_packet_index(
         if circuit_number not in [0, 1, 2]:
             raise ValueError("Invalid circuit number")
         return circuit_number
+    if device_type == DeviceType.LIGHT_SL04:
+        if circuit_number not in [0, 1, 2, 3]:
+            raise ValueError("Invalid circuit number")
+        return circuit_number
     if device_type in (
         DeviceType.RUNNER_S11,
         DeviceType.LIGHT_SL02,

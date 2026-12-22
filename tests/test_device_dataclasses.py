@@ -67,6 +67,7 @@ class FakeData:
     child_lock2: List[ShutterChildLock] = field(default_factory=lambda: [ShutterChildLock.OFF, ShutterChildLock.OFF])
     light: List[DeviceState] = field(default_factory=lambda: [DeviceState.ON])
     light2: List[DeviceState] = field(default_factory=lambda: [DeviceState.ON, DeviceState.ON])
+    light4: List[DeviceState] = field(default_factory=lambda: [DeviceState.OFF, DeviceState.ON, DeviceState.OFF, DeviceState.OFF])
 
 
 @fixture
@@ -262,6 +263,29 @@ def test_given_a_device_of_type_light_when_instantiating_as_a_shutter_should_be_
     assert_that(sut.mac_address).is_equal_to(fake_data.mac_address)
     assert_that(sut.name).is_equal_to(fake_data.name)
     assert_that(sut.light).is_equal_to(fake_data.light)
+
+
+def test_given_a_device_of_type_light_sl04_when_instantiating_as_a_light_should_be_instantiated_properly(fake_data):
+    sut = SwitcherLight(
+        DeviceType.LIGHT_SL04,
+        DeviceState.ON,
+        fake_data.device_id,
+        fake_data.device_key,
+        fake_data.ip_address,
+        fake_data.mac_address,
+        fake_data.name,
+        True,
+        fake_data.light4,
+    )
+
+    assert_that(sut.device_type).is_equal_to(DeviceType.LIGHT_SL04)
+    assert_that(sut.device_state).is_equal_to(DeviceState.ON)
+    assert_that(sut.device_id).is_equal_to(fake_data.device_id)
+    assert_that(sut.ip_address).is_equal_to(fake_data.ip_address)
+    assert_that(sut.mac_address).is_equal_to(fake_data.mac_address)
+    assert_that(sut.name).is_equal_to(fake_data.name)
+    assert_that(sut.token_needed).is_true()
+    assert_that(sut.light).is_equal_to(fake_data.light4)
 
 
 def test_given_a_device_of_type_heater_when_instantiating_as_a_heater_should_be_instatiated_properly(fake_data):
