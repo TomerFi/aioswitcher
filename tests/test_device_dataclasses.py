@@ -67,7 +67,8 @@ class FakeData:
     child_lock2: List[ShutterChildLock] = field(default_factory=lambda: [ShutterChildLock.OFF, ShutterChildLock.OFF])
     light: List[DeviceState] = field(default_factory=lambda: [DeviceState.ON])
     light2: List[DeviceState] = field(default_factory=lambda: [DeviceState.ON, DeviceState.ON])
-    light4: List[DeviceState] = field(default_factory=lambda: [DeviceState.OFF, DeviceState.ON, DeviceState.OFF, DeviceState.OFF,])
+    light4: List[DeviceState] = field(default_factory=lambda: [DeviceState.OFF, DeviceState.ON, DeviceState.OFF, DeviceState.OFF])
+
 
 @fixture
 def fake_data():

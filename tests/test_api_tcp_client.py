@@ -667,7 +667,7 @@ async def test_get_light_state_function_with_valid_packets_sl04(
         resource_path_root, "login_response", "login2_response", "get_light_state_response"
     )
     with patch.object(reader_mock, "read", side_effect=three_packets):
-        response = await connected_api_token_light_sl04.get_light_state()
+        response = await connected_api_token_light_sl04.get_light_state(device_index4)
     assert_that(writer_write.call_count).is_equal_to(3)
     assert_that(response).is_instance_of(SwitcherLightStateResponse)
     assert_that(response.unparsed_response).is_equal_to(three_packets[-1])
